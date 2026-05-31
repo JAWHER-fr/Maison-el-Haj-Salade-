@@ -1,0 +1,259 @@
+### ── AUTH ──────────────────────────────────────────────
+
+### Register Client
+POST http://127.0.0.1:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "full_name": "Jawher Dridi",
+    "email": "test@gmail.com",
+    "password": "123456"
+}
+
+###
+
+### Login Client
+POST http://127.0.0.1:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@gmail.com",
+    "password": "123456"
+}
+
+###
+
+### Register Admin
+POST http://127.0.0.1:5000/api/auth/admin/register
+Content-Type: application/json
+
+{
+    "full_name": "Admin Salade",
+    "email": "admin@salade.com",
+    "password": "admin123"
+}
+
+###
+
+### Login Admin
+POST http://127.0.0.1:5000/api/auth/admin/login
+Content-Type: application/json
+
+{
+    "email": "admin@salade.com",
+    "password": "admin123"
+}
+
+###
+
+### ── PRODUITS ────────────────────────────────────────────
+
+### GET tous les produits
+GET http://127.0.0.1:5000/api/products/
+
+###
+
+### GET produit par ID
+GET http://127.0.0.1:5000/api/products/1
+
+###
+
+### GET par catégorie salade
+GET http://127.0.0.1:5000/api/products/category/salade
+
+###
+
+### GET par catégorie harissa
+GET http://127.0.0.1:5000/api/products/category/harissa
+
+###
+
+### Ajouter produit
+POST http://127.0.0.1:5000/api/products/
+Content-Type: application/json
+
+{
+    "name": "Salade Mechouia",
+    "description": "Salade mechouia maison avec poivrons grillés",
+    "price": 7.500,
+    "stock": 15,
+    "category": "salade"
+}
+
+###
+
+### Ajouter harissa
+POST http://127.0.0.1:5000/api/products/
+Content-Type: application/json
+
+{
+    "name": "Harissa Maison",
+    "description": "Harissa piquante faite maison",
+    "price": 5.000,
+    "stock": 30,
+    "category": "harissa"
+}
+
+###
+
+### Modifier produit
+PUT http://127.0.0.1:5000/api/products/1
+Content-Type: application/json
+
+{
+    "name": "Salade Mechouia Spéciale",
+    "description": "Salade mechouia maison avec poivrons grillés",
+    "price": 8.500,
+    "stock": 20,
+    "category": "salade"
+}
+
+###
+
+### Supprimer produit
+DELETE http://127.0.0.1:5000/api/products/1
+
+###
+### ── COMMANDES ─────────────────────────────────────────
+
+### Créer une commande
+POST http://127.0.0.1:5000/api/orders/
+Content-Type: application/json
+
+{
+    "client_id": 1,
+    "items": [
+        {"product_id": 1, "quantity": 2},
+        {"product_id": 2, "quantity": 1}
+    ]
+}
+
+###
+
+### GET toutes les commandes (admin)
+GET http://127.0.0.1:5000/api/orders/
+
+###
+
+### GET commandes d'un client
+GET http://127.0.0.1:5000/api/orders/client/1
+
+###
+
+### GET détails d'une commande
+GET http://127.0.0.1:5000/api/orders/1
+
+###
+
+### Mettre à jour le statut
+PUT http://127.0.0.1:5000/api/orders/1/status
+Content-Type: application/json
+
+{
+    "status": "confirmed"
+}
+
+###
+
+### Marquer comme payée
+PUT http://127.0.0.1:5000/api/orders/1/pay
+
+###
+
+### Annuler une commande
+DELETE http://127.0.0.1:5000/api/orders/1
+
+###
+### Créer une commande
+POST http://127.0.0.1:5000/api/orders/
+Content-Type: application/json
+
+{
+    "client_id": 1,
+    "items": [
+        {"product_id": 2, "quantity": 1},
+        {"product_id": 3, "quantity": 2}
+    ]
+}
+### ── EMPLOYÉS ──────────────────────────────────────────
+
+### Ajouter employé
+POST http://127.0.0.1:5000/api/employees/
+Content-Type: application/json
+
+{
+    "full_name": "Mohamed Ben Ali",
+    "email": "mohamed@salade.com",
+    "password": "emp123",
+    "phone": "22334455",
+    "role": "employee"
+}
+
+###
+
+### Login employé
+POST http://127.0.0.1:5000/api/employees/login
+Content-Type: application/json
+
+{
+    "email": "mohamed@salade.com",
+    "password": "emp123"
+}
+
+###
+
+### GET tous les employés
+GET http://127.0.0.1:5000/api/employees/
+
+###
+
+### Marquer présence
+POST http://127.0.0.1:5000/api/employees/1/attendance
+Content-Type: application/json
+
+{
+    "status": "present"
+}
+
+###
+
+### GET présences du jour
+GET http://127.0.0.1:5000/api/employees/attendance/today
+
+###
+
+### GET rapport mensuel
+GET http://127.0.0.1:5000/api/employees/attendance/report?month=5&year=2026
+
+###
+### ── RECONNAISSANCE FACIALE ─────────────────────────────
+
+### Enregistrer visage employé (remplace base64 par une vraie photo)
+POST http://127.0.0.1:5000/api/attendance/register-face/1
+Content-Type: application/json
+
+{
+    "image": "data:image/jpeg;base64,/9j/4AAQ..."
+}
+
+###
+
+### Pointer présence par visage
+POST http://127.0.0.1:5000/api/attendance/check-in
+Content-Type: application/json
+
+{
+    "image": "data:image/jpeg;base64,/9j/4AAQ..."
+}
+
+###
+
+### GET présences du jour
+GET http://127.0.0.1:5000/api/attendance/today
+
+###
+
+### GET rapport mensuel
+GET http://127.0.0.1:5000/api/attendance/report?month=5&year=2026
+
+###
